@@ -375,13 +375,16 @@ footer b{color:#fff}
     if(!$('agree').checked)return say('개인정보 수집·이용에 동의해 주세요.');
     sb.disabled=true;say('보내는 중입니다…');
     if($('hp2').value){say('상담 신청이 접수되었습니다.');sb.disabled=false;return}
-    const to=(window.__C&&window.__C.company&&window.__C.company.email)||'mac0721@naver.com';
-    const data={_subject:`[홈페이지 상담] ${nm} / ${ph}`,_template:'table','이름':nm,'연락처':ph,'설치 장소':$('tp').value,'지역':$('ar').value.trim(),'문의 내용':$('msg').value.trim()};
-    fetch('https://formsubmit.co/ajax/'+encodeURIComponent(to),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)}).then(r=>r.json()).then(j=>{
+    const co=(window.__C&&window.__C.company)||{};const to=co.email||'mac0721@naver.com';const key=(co.formKey||'').trim();
+    const fields={'이름':nm,'연락처':ph,'설치 장소':$('tp').value,'지역':$('ar').value.trim(),'문의 내용':$('msg').value.trim()};
+    const subj=`[홈페이지 상담] ${nm} / ${ph}`;
+    const req=key?fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:key,subject:subj,from_name:'그린솔라텍 홈페이지',...fields})})
+      :fetch('https://formsubmit.co/ajax/'+encodeURIComponent(to),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:subj,_template:'table',...fields})});
+    req.then(r=>r.json()).then(j=>{
       if(String(j.success)==='true'){say('상담 신청이 접수되었습니다. 곧 연락드리겠습니다.');f.reset()}
-      else if(/activat/i.test(j.message||''))say('상담 메일 받기가 아직 켜지지 않았습니다. 관리자 메일함(스팸함 포함)의 FormSubmit 확인 메일에서 Activate Form을 눌러 주세요. 급한 상담은 1688-6712로 전화 주세요.');
-      else say('전송하지 못했습니다'+(j.message?' ('+j.message+')':'')+'. 1688-6712로 전화 주세요.');
-    }).catch(()=>say('전송하지 못했습니다. 1688-6712로 전화 주세요.'))
+      else if(/activat/i.test(j.message||''))say('상담 메일 받기가 아직 켜지지 않았습니다. 급한 상담은 '+(co.phone||'1688-6712')+'로 전화 주세요.');
+      else say('전송하지 못했습니다'+(j.message?' ('+j.message+')':'')+'. '+(co.phone||'1688-6712')+'로 전화 주세요.');
+    }).catch(()=>say('전송하지 못했습니다. '+(co.phone||'1688-6712')+'로 전화 주세요.'))
     .finally(()=>{sb.disabled=false});
   });
 }
