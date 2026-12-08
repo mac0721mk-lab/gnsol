@@ -379,7 +379,8 @@ footer b{color:#fff}
     const data={_subject:`[홈페이지 상담] ${nm} / ${ph}`,_template:'table','이름':nm,'연락처':ph,'설치 장소':$('tp').value,'지역':$('ar').value.trim(),'문의 내용':$('msg').value.trim()};
     fetch('https://formsubmit.co/ajax/'+encodeURIComponent(to),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)}).then(r=>r.json()).then(j=>{
       if(String(j.success)==='true'){say('상담 신청이 접수되었습니다. 곧 연락드리겠습니다.');f.reset()}
-      else say('전송하지 못했습니다. 1688-6712로 전화 주세요.');
+      else if(/activat/i.test(j.message||''))say('상담 메일 받기가 아직 켜지지 않았습니다. 관리자 메일함(스팸함 포함)의 FormSubmit 확인 메일에서 Activate Form을 눌러 주세요. 급한 상담은 1688-6712로 전화 주세요.');
+      else say('전송하지 못했습니다'+(j.message?' ('+j.message+')':'')+'. 1688-6712로 전화 주세요.');
     }).catch(()=>say('전송하지 못했습니다. 1688-6712로 전화 주세요.'))
     .finally(()=>{sb.disabled=false});
   });
