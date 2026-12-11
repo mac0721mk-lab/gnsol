@@ -92,6 +92,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .steps b{display:block;font-size:18px;margin-bottom:4px}
 .steps span{color:var(--soft);font-size:15px}
 .alt{background:var(--card)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:start}
+.about .txt p{font-size:17px;color:var(--soft);margin-top:16px;white-space:pre-line}
+.vals{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.vals li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:16px;border-radius:14px;background:var(--card)}
+.vals i{width:44px;height:44px;border-radius:50%;background:var(--green);color:var(--lime);display:grid;place-items:center;font-style:normal;font-weight:800;font-family:"Gothic A1",sans-serif;font-size:18px}
+.vals b{display:block;font-size:17px;color:var(--green)}
+.vals span{font-size:15px;color:var(--soft)}
+.hist h3{font-size:20px;color:var(--green);margin-bottom:12px}
+.hist ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.hist li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:10px 0 10px 18px;position:relative;align-items:baseline}
+.hist li::before{content:"";position:absolute;left:-7px;top:18px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--lime)}
+.hist li.big::before{background:var(--green);border-color:var(--green)}
+.hist .y{font-family:"Gothic A1",sans-serif;font-weight:900;font-size:22px;color:var(--green);font-variant-numeric:tabular-nums}
+.hist .t{font-size:15px}
+.consent{font-size:14px;color:var(--soft);background:var(--card);border-radius:12px;padding:12px 14px}
+.consent summary{cursor:pointer;font-weight:500;color:var(--ink);min-height:28px}
+.consent table{margin-top:8px;font-size:14px}
+.consent th{position:static;background:none;color:var(--soft);padding:6px 8px 6px 0;width:6.5em;font-weight:500;vertical-align:top}
+.consent td{padding:6px 0;border-bottom:1px solid var(--line)}
+.consent a{color:var(--green);font-weight:700}
+footer a{color:#fff}
 .prog{background:var(--green);color:#fff}
 .prog h2{color:#fff}
 .prog .lead{color:#cfe2d4}
@@ -150,7 +171,7 @@ footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px
 footer .fl{justify-self:start;width:max-content;background:#fff;border-radius:50%;width:84px;height:84px;display:grid;place-items:center;overflow:hidden}
 footer .fl img{width:74px;height:auto}
 footer b{color:#fff}
-@media(max-width:1000px){.pg{grid-template-columns:minmax(0,1fr)}.svc,.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.sites{grid-template-columns:repeat(2,minmax(0,1fr))}.hin .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.contact{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.about{grid-template-columns:minmax(0,1fr)}.pg{grid-template-columns:minmax(0,1fr)}.svc,.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.sites{grid-template-columns:repeat(2,minmax(0,1fr))}.hin .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.contact{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:20px}.steps li{padding:6px 0 0 58px;min-height:44px}.steps li::after{top:44px;left:19px;width:2px;height:calc(100% - 24px);right:auto}}
 @media(max-width:600px){.shade{background:linear-gradient(180deg,rgba(6,34,20,.82) 0%,rgba(6,34,20,.7) 60%,rgba(4,26,15,.9) 100%)}.hero{min-height:0}.hin{padding-top:56px;padding-bottom:100px}.hero p{font-size:16px}.tot div{padding:14px 10px}.tot small{padding:8px 10px}#scap{font-size:13px}.dotsb{display:none}.arr{width:40px;height:40px}.pg .in{padding:18px}.pg h3{font-size:21px}.menu{display:none}.nav .btn{margin-left:auto;min-height:44px;padding:0 16px}.logo img{height:40px}.svc,.row,.sites{grid-template-columns:minmax(0,1fr)}.gal{gap:10px}.gal figcaption{font-size:14px;padding:10px}.tot div{padding:12px 10px}.tot span{font-size:13px}.filters input{margin-left:0;width:100%}table{font-size:13px}th,td{padding:8px 8px}.hide-s{display:none}}
 .mbar{display:none}
@@ -163,7 +184,7 @@ footer b{color:#fff}
   <nav class="nav" aria-label="주요 메뉴">
     <a class="logo" href="#top"><img src="img/logo.png" alt="GreenSolar 로고"><span>(주)그린솔라텍</span></a>
     <div class="menu">
-      <a href="#service">사업분야</a><a href="#programs">지붕임대·RE100</a><a href="#gallery">시공사례</a><a href="#record">시공실적</a><a href="#location">사업장</a>
+      <a href="#about">회사소개</a><a href="#service">사업분야</a><a href="#programs">지붕임대·RE100</a><a href="#gallery">시공사례</a><a href="#record">시공실적</a><a href="#location">사업장</a>
     </div>
     <a class="btn" href="#contact">상담 신청</a>
   </nav>
@@ -185,7 +206,18 @@ footer b{color:#fff}
   <div class="sctl"><div class="in2"><span id="scap" aria-live="polite"></span><div class="dotsb" id="sdots"></div><button class="arr" id="sprev" type="button" aria-label="이전 사진">‹</button><button class="arr" id="snext" type="button" aria-label="다음 사진">›</button></div></div>
 </section>
 
-<section class="band" id="service">
+<section class="band" id="about">
+  <div class="wrap about">
+    <div class="txt">
+      <h2 id="ab-t">좋은 제품, 성실한 시공, 책임 있는 서비스</h2>
+      <p id="ab-p"></p>
+      <ol class="vals" id="ab-v"></ol>
+    </div>
+    <div class="hist"><h3>연혁</h3><ol id="ab-h"></ol></div>
+  </div>
+</section>
+
+<section class="band alt" id="service">
   <div class="wrap">
     <h2>사업분야</h2>
     <p class="lead">관공서 보급사업부터 개인 발전사업, 공장 지붕까지. 김해 공장에서 구조물을 직접 만들어 현장 조건에 맞춥니다.</p>
@@ -272,7 +304,10 @@ footer b{color:#fff}
         <label for="ar">지역<input id="ar" name="area" placeholder="예: 경남 김해시"></label>
       </div>
       <label for="msg">문의 내용<textarea id="msg" name="message" placeholder="면적, 지붕 형태, 원하시는 일정 등을 알려주세요."></textarea></label>
-      <label class="chk" for="agree"><input id="agree" type="checkbox">개인정보 수집·이용에 동의합니다.</label>
+      <details class="consent"><summary>개인정보 수집·이용 안내 (필수)</summary>
+        <table><tr><th>수집 항목</th><td>이름, 연락처, 설치 장소, 지역, 문의 내용</td></tr><tr><th>이용 목적</th><td>상담 신청 확인과 회신, 견적 안내</td></tr><tr><th>보유 기간</th><td>상담 완료 후 1년 뒤 파기 (법령에 따라 보관이 필요한 경우 그 기간)</td></tr><tr><th>동의 거부</th><td>동의하지 않을 수 있으며, 이 경우 홈페이지 상담 신청은 할 수 없습니다. 전화 상담은 그대로 이용할 수 있습니다.</td></tr></table>
+        <p style="margin:8px 0 0">자세한 내용은 <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>을 확인하세요.</p></details>
+      <label class="chk" for="agree"><input id="agree" type="checkbox">위 개인정보 수집·이용에 동의합니다. (필수)</label>
       <button class="btn" type="submit" id="sb">상담 신청하기</button>
       <div class="ok" id="ok" role="status"></div>
     </form>
@@ -340,8 +375,12 @@ footer b{color:#fff}
   const info=[["대표전화",co.phone,1],["휴대폰",co.mobile,1],["팩스",co.fax],["이메일",co.email],["홈페이지",co.web]].filter(x=>x[1]);
   $('info').innerHTML=info.map(x=>`<li><b>${x[0]}</b>${x[2]?`<a href="${esc(tel(x[1]))}">${esc(x[1])}</a>`:`<span>${esc(x[1])}</span>`}</li>`).join('');
   if(co.phone){$('mtel').href=tel(co.phone);$('mtel').textContent='전화 '+co.phone}
-  const hq=(C.sites||[])[0];
-  $('foot').innerHTML=`<b>${esc(co.name||'')}</b>${co.ceo?' · 대표이사 '+esc(co.ceo):''}<br>${(C.sites||[]).map(x=>esc(x.name+' '+x.addr)).join('<br>')}<br>${[co.phone&&'대표전화 '+co.phone,co.fax&&'팩스 '+co.fax,co.email].filter(Boolean).map(esc).join(' · ')}<br>${[co.partners&&'협력사 '+co.partners,co.web].filter(Boolean).map(esc).join(' · ')}`;
+  const ab=C.about||{};
+  if(ab.title)$('ab-t').textContent=ab.title;
+  $('ab-p').textContent=ab.text||'';
+  $('ab-v').innerHTML=(ab.values||[]).map((t,i)=>{const k=t.indexOf(':');const h=k>0&&k<20?t.slice(0,k):'',d=k>0&&k<20?t.slice(k+1).trim():t;return `<li><i>${i+1}</i><div>${h?`<b>${esc(h)}</b>`:''}<span>${esc(d)}</span></div></li>`}).join('');
+  $('ab-h').innerHTML=(ab.history||[]).map(l=>{const k=l.indexOf('|');const y=k>0?l.slice(0,k).trim():'',t=k>0?l.slice(k+1).trim():l;return `<li class="${/설립|개업/.test(t)?'big':''}"><span class="y">${esc(y)}</span><span class="t">${esc(t)}</span></li>`}).join('');
+  $('foot').innerHTML=`<b>${esc(co.name||'')}</b>${co.ceo?' · 대표이사 '+esc(co.ceo):''}${co.bizno?' · 사업자등록번호 '+esc(co.bizno):''}<br>${(C.sites||[]).map(x=>esc(x.name+' '+x.addr)).join('<br>')}<br>${[co.phone&&'대표전화 '+co.phone,co.fax&&'팩스 '+co.fax,co.email].filter(Boolean).map(esc).join(' · ')}<br>${[co.partners&&co.partners.trim()&&'협력사 '+co.partners.trim(),co.web].filter(Boolean).map(esc).join(' · ')}<br><a href="privacy.html"><b>개인정보처리방침</b></a>`;
   const yrs=[...new Set(R.map(r=>r[0]))].sort((a,b)=>a-b);
 
   let fy="전체",ft="전체",q="";
