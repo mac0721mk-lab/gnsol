@@ -370,7 +370,7 @@ footer b{color:#fff}
   const done=R.filter(r=>!r[5]),plan=R.length-done.length;
   const sum=done.reduce((a,r)=>a+(r[2]||0),0),pub=done.filter(r=>r[4]&&r[4]!=="민간").length;
   const ys=done.map(r=>r[0]);
-  $('tot').innerHTML=`<div><b data-n="${done.length}" data-u="건">${done.length}건</b><span>준공 실적</span></div><div><b data-n="${(sum/1000).toFixed(1)}" data-d="1" data-u="MW">${(sum/1000).toFixed(1)}MW</b><span>누적 시공 용량</span></div><div><b data-n="${pub}" data-u="건">${pub}건</b><span>관공서·공단 사업</span></div><small>${ys.length?Math.min(...ys)+'~'+Math.max(...ys)+'년 준공 기준':''}${plan?` · ${plan}건 준공 예정`:''}</small>`;
+  $('tot').innerHTML=`<div><b data-n="${done.length}" data-u="건">${done.length}건</b><span>준공 실적</span></div><div><b data-n="${(sum/1000).toFixed(1)}" data-d="1" data-u="MW">${(sum/1000).toFixed(1)}MW</b><span>누적 시공 용량</span></div><div><b data-n="${pub}" data-u="건">${pub}건</b><span>관공서·공단 사업</span></div>${plan?`<small>${plan}건 준공 예정</small>`:''}`;
   countUp();
   $('gal').innerHTML=(C.gallery||[]).map(g=>`<figure><img src="${esc(g.img)}" alt="${esc(g.title)} 항공사진" loading="lazy" width="800" height="600"><figcaption>${esc(g.title)}<span>${esc(g.cap||'')}</span></figcaption></figure>`).join('');
   $('sites').innerHTML=(C.sites||[]).map(x=>`<div><b>${esc(x.name)}</b><span>${esc(x.addr)}</span></div>`).join('');
