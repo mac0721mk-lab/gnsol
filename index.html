@@ -134,10 +134,12 @@ footer a{color:#fff}
 .gal img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .gal figcaption{padding:12px 14px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .gal figcaption span{color:var(--green);white-space:nowrap}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 14px;align-items:center}
-.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.rec{padding-block:clamp(32px,4vw,56px)}
+.rec h2{font-size:clamp(22px,2.4vw,28px)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 10px;align-items:center}
+.chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
-.filters input{margin-left:auto;font:inherit;font-size:16px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);width:min(100%,240px)}
+.filters input{margin-left:auto;font:inherit;font-size:16px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);width:min(100%,240px)}
 .count{font-size:14px;color:var(--soft);margin-bottom:8px}
 .tbl{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -265,10 +267,10 @@ footer b{color:#fff}
   </div>
 </section>
 
-<section class="band" id="record">
+<section class="band rec" id="record">
   <div class="wrap">
     <div class="head">
-      <div><h2>시공실적 2019–2026</h2><p class="lead">연도와 유형으로 거르거나 공사명으로 찾아볼 수 있습니다.</p></div>
+      <div><h2>시공실적</h2></div>
     </div>
     <div class="filters" id="filters" role="group" aria-label="실적 필터"></div>
     <p class="count" id="count" aria-live="polite"></p>
