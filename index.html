@@ -38,6 +38,8 @@ header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdro
 .menu a:hover{color:var(--green);background:var(--lime2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
 .btn:hover{background:#0b4626}
+.btn:disabled{background:#b9c3bc;border-color:#b9c3bc;color:#fff;cursor:not-allowed}
+.hint-agree{font-size:13px;color:var(--soft);margin:-6px 0 0}
 .btn.line{background:transparent;color:var(--green);border:2px solid var(--green)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .hero{position:relative;min-height:clamp(620px,88svh,880px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#0a2e1b;overflow:hidden;isolation:isolate}
@@ -310,7 +312,8 @@ footer b{color:#fff}
         <table><tr><th>수집 항목</th><td>이름, 연락처, 설치 장소, 지역, 문의 내용</td></tr><tr><th>이용 목적</th><td>상담 신청 확인과 회신, 견적 안내</td></tr><tr><th>보유 기간</th><td>상담 완료 후 1년 뒤 파기 (법령에 따라 보관이 필요한 경우 그 기간)</td></tr><tr><th>동의 거부</th><td>동의하지 않을 수 있으며, 이 경우 홈페이지 상담 신청은 할 수 없습니다. 전화 상담은 그대로 이용할 수 있습니다.</td></tr></table>
         <p style="margin:8px 0 0">자세한 내용은 <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>을 확인하세요.</p></details>
       <label class="chk" for="agree"><input id="agree" type="checkbox">위 개인정보 수집·이용에 동의합니다. (필수)</label>
-      <button class="btn" type="submit" id="sb">상담 신청하기</button>
+      <button class="btn" type="submit" id="sb" disabled>상담 신청하기</button>
+      <p class="hint-agree" id="agh">개인정보 수집·이용에 동의하시면 신청 버튼이 켜집니다.</p>
       <div class="ok" id="ok" role="status"></div>
     </form>
   </div>
@@ -410,13 +413,16 @@ footer b{color:#fff}
 
   const f=$('f'),ok=$('ok'),sb=$('sb');
   const say=t=>{ok.textContent=t;ok.classList.add('show')};
+  let busy=false;
+  const sync=()=>{const a=$('agree').checked;sb.disabled=busy||!a;$('agh').hidden=a};
+  $('agree').addEventListener('change',sync);f.addEventListener('reset',()=>setTimeout(sync));sync();
   f.addEventListener('submit',e=>{
     e.preventDefault();
     const nm=$('nm').value.trim(),ph=$('ph').value.trim();
     if(!nm||!ph)return say('이름과 연락처를 입력해 주세요.');
     if(!$('agree').checked)return say('개인정보 수집·이용에 동의해 주세요.');
-    sb.disabled=true;say('보내는 중입니다…');
-    if($('hp2').value){say('상담 신청이 접수되었습니다.');sb.disabled=false;return}
+    busy=true;sync();say('보내는 중입니다…');
+    if($('hp2').value){say('상담 신청이 접수되었습니다.');busy=false;sync();return}
     const co=(window.__C&&window.__C.company)||{};const to=co.email||'mac0721@naver.com';const key=(co.formKey||'').trim();
     const fields={'이름':nm,'연락처':ph,'설치 장소':$('tp').value,'지역':$('ar').value.trim(),'문의 내용':$('msg').value.trim()};
     const subj=`[홈페이지 상담] ${nm} / ${ph}`;
@@ -427,7 +433,7 @@ footer b{color:#fff}
       else if(/activat/i.test(j.message||''))say('상담 메일 받기가 아직 켜지지 않았습니다. 급한 상담은 '+(co.phone||'1688-6712')+'로 전화 주세요.');
       else say('전송하지 못했습니다'+(j.message?' ('+j.message+')':'')+'. '+(co.phone||'1688-6712')+'로 전화 주세요.');
     }).catch(()=>say('전송하지 못했습니다. '+(co.phone||'1688-6712')+'로 전화 주세요.'))
-    .finally(()=>{sb.disabled=false});
+    .finally(()=>{busy=false;sync()});
   });
 }
 </script>
