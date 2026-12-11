@@ -29,7 +29,7 @@
    },
    {
     "img": "img/jinheung1.webp",
-    "caption": "진흥1 태양광발전소 · 100kW · 공장 지붕"
+    "caption": "진흥1호 태양광발전소 · 100kW · 공장 지붕"
    },
    {
     "img": "img/samjin.webp",
@@ -54,18 +54,18 @@
  "gallery": [
   {
    "img": "img/uploads/20261209-lrcm2p.jpg",
-   "title": "경주 외동 글로벌태양광발전소",
-   "cap": "900kw"
+   "title": "경주 외동 글로벌 태양광발전소",
+   "cap": "900kW"
   },
   {
    "img": "img/uploads/20261209-mxzugh.jpg",
-   "title": "진해 남문태양광바전소 ",
-   "cap": "60kw"
+   "title": "진해 남문 태양광발전소",
+   "cap": "60kW"
   },
   {
    "img": "img/uploads/20261209-mdssmr.jpg",
-   "title": "밀양 송백리  빛오름태양광발전소 ",
-   "cap": "40kw"
+   "title": "밀양 송백리 빛오름 태양광발전소",
+   "cap": "40kW"
   },
   {
    "img": "img/hwanghak.webp",
@@ -124,7 +124,7 @@
   },
   {
    "img": "img/jinheung1.webp",
-   "title": "진흥1 태양광발전소",
+   "title": "진흥1호 태양광발전소",
    "cap": "100kW"
   }
  ],
@@ -341,7 +341,7 @@
    "y": 2020,
    "name": "부산시설공단",
    "kw": 30.24,
-   "client": "부산광역시 시설공단",
+   "client": "부산시설공단",
    "type": "관공서",
    "note": ""
   },
@@ -349,7 +349,7 @@
    "y": 2020,
    "name": "어린이대공원",
    "kw": 15.12,
-   "client": "부산광역시 시설공단",
+   "client": "부산시설공단",
    "type": "관공서",
    "note": ""
   },
@@ -771,7 +771,7 @@
   },
   {
    "y": 2026,
-   "name": "송백리 빛오름태양광발전소",
+   "name": "송백리 빛오름 태양광발전소",
    "kw": 40,
    "client": "개인",
    "type": "민간",
@@ -783,7 +783,7 @@
    "kw": 500,
    "client": "개인",
    "type": "민간",
-   "note": "2027년 6월예정"
+   "note": "2027년 6월 준공예정"
   }
  ],
  "programs": [
